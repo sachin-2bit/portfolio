@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Website</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 10px;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: white;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        p {
+            color: black;
+            font-size: 1.4rem;
+            margin-top: 5px;
+            line-height: 2.5;
+            font-weight: 300;
+            letter-spacing: .05rem;
+        }
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* --- TYPOGRAPHY & COMPONENTS --- */
+        .section-title {
+            font-size: 4rem;
+            font-weight: 300;
+            color: black;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: .2rem;
+            text-align: center;
+        }
+
+        .section-title span {
+            color: rgb(255, 77, 0); 
+        }
+
+        .cta {
+            display: inline-block;
+            padding: 10px 30px;
+            color: white;
+            background-color: transparent;
+            border: 2px solid rgb(255, 77, 0);
+            color: black;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            margin-top: 30px;
+            transition: 0.3s ease;
+            transition-property: background-color, color;
+            cursor: pointer;
+        }
+
+        .cta:hover {
+            color: white;
+            background-color: rgb(255, 77, 0);
+        }
+
+        .cta-hero {
+             border: 2px solid rgb(0, 0, 0);
+             color: white;
+             border-color: white; 
+        }
+        .cta-hero:hover {
+            background-color: white;
+            color: black;
+        }
+
+        .brand h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            color: white;
+        }
+        .brand h1 span {
+            color: crimson;
+        }
+
+        /* --- HEADER --- */
+        #header {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: auto;
+        }
+
+        #header .header {
+            min-height: 8vh;
+            background-color: rgba(31, 30, 30, 0.24);
+            transition: .3s ease background-color;
+        }
+
+        #header .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            max-width: 1300px;
+            padding: 0 10px;
+        }
+
+        #header .nav-list ul {
+            list-style: none;
+            position: absolute;
+            background-color: rgb(31, 30, 30);
+            width: 100vw;
+            height: 100vh;
+            left: 100%;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            overflow-x: hidden;
+            transition: .7s ease left;
+        }
+
+        #header .nav-list ul.active {
+            left: 0;
+        }
+
+        #header .nav-list ul a {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: .2rem;
+            text-decoration: none;
+            color: white;
+            text-transform: uppercase;
+            padding: 20px;
+            display: block;
+        }
+
+        #header .nav-list ul a::after {
+            content: attr(data-after);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: rgba(240, 248, 255, 0.021);
+            font-size: 10rem;
+            letter-spacing: 50px;
+            z-index: -1;
+            transition: .3s ease letter-spacing;
+        }
+
+        #header .nav-list ul li:hover a::after {
+            transform: translate(-50%, -50%) scale(1);
+            letter-spacing: initial;
+        }
+
+        /* Hamburger */
+        #header .hamb {
+            height: 60px;
+            width: 60px;
+            display: inline-block;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            cursor: pointer;
+            transform: scale(.8);
+            margin-right: 20px;
+        }
+
+        #header .hamb .bar {
+            height: 2px;
+            width: 30px;
+            position: relative;
+            background-color: white;
+            z-index: -1;
+        }
+
+        #header .hamb::after {
+            position: absolute;
+            content: '';
+            height: 100%;
+            width: 100%;
+            border-radius: 50%;
+            border: 3px solid white;
+            animation: hamb_puls 1s ease infinite;
+        }
+
+        #header .hamb .bar::after,
+        #header .hamb .bar::before {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            left: 0;
+            background-color: white;
+            transition: .3s ease;
+            transition-property: top, bottom;
+        }
+
+        #header .hamb .bar::after {
+            top: 8px;
+        }
+
+        #header .hamb .bar::before {
+            bottom: 8px;
+        }
+
+        #header .hamb.active .bar::after {
+            top: 0;
+        }
+
+        #header .hamb.active .bar::before {
+            bottom: 0;
+        }
+
+        /* --- HERO SECTION (#one) --- */
+        #one {
+            background-color: black;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: top center;
+            position: relative;
+            z-index: 1;
+        }
+
+        #one .one {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 150px 50px 0 50px; 
+            justify-content: flex-start;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #one h1 {
+            display: block;
+            width: fit-content;
+            font-size: 4rem;
+            position: relative;
+            color: transparent;
+            animation: text_reveal .5s ease forwards;
+            animation-delay: 1s;
+        }
+
+        #one h1:nth-child(1) { animation-delay: 1s; }
+        #one h1:nth-child(2) { animation-delay: 2s; }
+        #one h1:nth-child(3) { animation-delay: 3s; }
+
+        #one h1 span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background-color: crimson;
+            animation: text_reveal_box 1s ease;
+            animation-delay: 0.5s;
+        }
+
+        #one h1:nth-child(1) span { animation-delay: 0.5s; }
+        #one h1:nth-child(2) span { animation-delay: 1.5s; }
+        #one h1:nth-child(3) span { animation-delay: 2.5s; }
+
+        /* --- SKILLS SECTION --- */
+        #skills .skills {
+            flex-direction: column;
+            text-align: center;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 100px 0;
+        }
+
+        #skills .skills-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        #skills .skill-item {
+            flex-basis: 80%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            flex-direction: column;
+            padding: 30px;
+            border-radius: 10px;
+            background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            margin: 10px 5%;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        #skills .skill-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background-color: black;
+            opacity: .6;
+            z-index: -1;
+        }
+
+        #skills .skills-bottom .icon {
+            height: 80px;
+            width: 80px;
+            margin-bottom: 20px;
+        }
+        
+        #skills .icon i {
+            font-size: 5rem;
+            color: white;
+        }
+
+        #skills .skill-item h2 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        #skills .skill-item p {
+            color: white;
+            text-align: left;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        #projects .projects {
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 0;
+        }
+
+        #projects .projects-header h1 {
+            margin-bottom: 50px;
+        }
+
+        #projects .all-projects {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        #projects .project-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width: 80%;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        #projects .project-info {
+            padding: 30px;
+            flex-basis: 50%;
+            height: 100%;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
+            color: white;
+            justify-content: center;
+        }
+
+        #projects .project-info h1 {
+            font-size: 4rem;
+            font-weight: 500;
+        }
+
+        #projects .project-info h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        #projects .project-info p {
+            color: white;
+        }
+
+        #projects .project-img {
+            flex-basis: 50%;
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        #projects .project-img::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background-color: black;
+            opacity: .3;
+        }
+
+        #projects .project-img img {
+            transition: .3s ease transform;
+        }
+
+        #projects .project-item:hover .project-img img {
+            transform: scale(1.1);
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about .about {
+            flex-direction: column-reverse;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        #about .col-left {
+            width: 250px;
+            height: 360px;
+            margin: 0 auto 40px;
+        }
+
+        #about .col-right {
+            width: 100%;
+        }
+
+        #about .col-right h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: .2rem;
+            margin-bottom: 10px;
+        }
+
+        #about .col-right p {
+            margin-bottom: 20px;
+        }
+
+        /* Added styles for About Details (Education/Experience) */
+        .about-details {
+            text-align: left;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .about-details h3 {
+            font-size: 2rem;
+            color: black;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            text-transform: uppercase;
+            border-bottom: 2px solid rgb(255, 77, 0);
+            display: inline-block;
+        }
+
+        .about-details .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .about-details strong {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        #about .col-left .about-img {
+            height: 100%;
+            width: 100%;
+            position: relative;
+            border: 10px solid white;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        }
+
+        #about .col-left .about-img::after {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 19px;
+            height: 98%;
+            width: 98%;
+            border: 7px solid crimson;
+            z-index: -1;
+        }
+
+        /* --- CONTACT SECTION  --- */
+        #contact .contact {
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+            width: 90%;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 20px 0 rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        .contact-form h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        .contact-form p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .input-box {
+            position: relative;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .input-box input,
+        .input-box textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            border-radius: 5px;
+            outline: none;
+            font-size: 1.4rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: 0.3s;
+        }
+
+        .input-box textarea {
+            resize: vertical;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus {
+            border-color: crimson;
+            background: white;
+        }
+
+        .contact-form .cta {
+            margin-top: 10px;
+            width: 100%;
+            text-align: center;
+            border-color: crimson;
+            color: crimson;
+            font-weight: 600;
+        }
+
+        .contact-form .cta:hover {
+            background-color: crimson;
+            color: white;
+        }
+
+        /* Contact Details List */
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 18px 0 rgba(0,0,0,0.08);
+            transition: 0.3s ease transform, 0.3s ease box-shadow;
+            border: 1px solid #eee;
+        }
+
+        .contact-info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px 0 rgba(0,0,0,0.1);
+        }
+
+        .contact-info-item .icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(220, 20, 60, 0.1); /* Light crimson bg */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-item .icon i {
+            font-size: 2.5rem;
+            color: crimson;
+        }
+
+        .contact-details h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: black;
+        }
+
+        .contact-details h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        /* --- FOOTER --- */
+        #footer {
+            background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
+        }
+
+        #footer .footer {
+            min-height: 200px;
+            flex-direction: column;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        #footer h2 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: .1rem;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        #footer .social-icon {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        #footer .social-item {
+            height: 50px;
+            width: 40px;
+            margin: 0 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #footer .social-item i {
+            font-size: 3rem;
+            color: white;
+            filter: opacity(9);
+            transition: .3s ;
+        }
+
+        #footer .social-item:hover i {
+            filter: opacity(6);
+            transform: scale(1.12);
+        }
+
+        #footer p {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes hamb_puls {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.4); }
+        }
+
+        @keyframes text_reveal_box {
+            50% { width: 100%; left: 0; }
+            100% { width: 0; left: 100%; }
+        }
+
+        @keyframes text_reveal {
+            100% { color: white; }
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media only screen and (min-width: 768px) {
+            .cta {
+                font-size: 2.5rem;
+                padding: 20px 60px;
+            }
+            .section-title {
+                font-size: 6rem;
+            }
+
+            /* Hero */
+            #one h1 {
+                font-size: 7rem;
+            }
+
+            /* Skills */
+            #skills .skills-bottom .skill-item {
+                flex-basis: 45%;
+                margin: 2.5%;
+            }
+
+            /* Projects */
+            #projects .project-item {
+                flex-direction: row;
+                height: 400px;
+                margin: 0;
+                width: 100%;
+                border-radius: 0;
+            }
+            #projects .project-item:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+            #projects .all-projects .project-info {
+                height: 100%;
+            }
+            #projects .all-projects .project-img {
+                height: 100%;
+            }
+
+            /* About */
+            #about .about {
+                flex-direction: row;
+            }
+            #about .col-left {
+                width: 600px;
+                height: 400px;
+                padding-left: 60px;
+                margin-right: 30px;
+            }
+            #about .about .col-left .about-img::after {
+                left: -45px;
+                top: 34px;
+                height: 98%;
+                width: 98%;
+                border: 10px solid crimson;
+            }
+            #about .col-right {
+                text-align: left;
+                padding: 30px;
+            }
+            #about .col-right h1 {
+                text-align: left;
+            }
+
+            /* Contact */
+            #contact .contact {
+                align-items: center;
+            }
+
+            .contact-wrapper {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
+
+            .contact-form {
+                width: 55%;
+            }
+
+            .contact-info-list {
+                width: 40%;
+            }
+        }
+
+        @media only screen and (min-width: 1200px) {
+            #header .hamb {
+                display: none;
+            }
+            #header .nav-list ul {
+                position: initial;
+                display: block;
+                height: auto;
+                width: fit-content;
+                background: transparent;
+            }
+            #header .nav-list ul li {
+                display: inline-block;
+            }
+            #header .nav-list ul li a {
+                font-size: 1.8rem;
+            }
+            #header .nav-list ul a::after {
+                display: none;
+            }
+
+            #skills .skills-bottom .skill-item {
+                flex-basis: 22%;
+                margin: 1.5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <section id="header">
+        <div class="header container">
+            <div class="nav-bar">
+                <div class="brand">
+                    <a href="#one">
+                        <h1><span>Tech</span>Coder<span>__A.V</span></h1>
+                    </a>
+                </div>
+                <div class="nav-list">
+                    <div class="hamb">
+                        <div class="bar"></div>
+                    </div>
+                    <ul>
+                        <li><a href="#one" data-after="Home">Home</a></li>
+                        <li><a href="#about" data-after="About">About</a></li>
+                        <li><a href="#skills" data-after="Skills">Skills</a></li>
+                        <li><a href="#projects" data-after="Projects">Projects</a></li>
+                        <li><a href="#contact" data-after="Contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section id="one">
+        <div class="one container">
+            <div>
+                <h1>Hello, My Name Is <span></span></h1>
+                <h1>TechCoder A.V <span></span></h1>
+                <h1>Java Developer <span></span></h1>
+                <a href="#contact" class="cta cta-hero">Hire Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section  -->
+    <section id="about">
+        <div class="about container">
+            <div class="col-left">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Profile">
+                </div>
+            </div>
+            <div class="col-right">
+                <h1 class="section-title">About <span>me</span></h1>
+                <h2>Java Developer</h2>
+                <p>An enthusiastic java developer that you can rely on, I have strong java knowledge and 4+ years of industry experience in the computer program development team. I am proficient in clearly explaining complex development concepts to a variety of audiences.</p>
+                
+                <!-- Added Education and Experience Details -->
+                <div class="about-details">
+                    <h3>Education</h3>
+                    <div class="detail-item">
+                        <p><strong>B.Tech in Computer Science</strong><br>
+                        XYZ Institute of Technology, 2018 - 2022</p>
+                    </div>
+                    
+                    <h3>Experience</h3>
+                    <div class="detail-item">
+                        <p><strong>Senior Java Developer</strong> at Tech Solutions (2022 - Present)<br>
+                        Leading backend development for enterprise applications and managing database systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="skills container">
+            <div class="skill-top">
+                <h1 class="section-title">Sk<span>ill</span>s</h1>
+                <p>I possess a robust technical skillset centered around Java ecosystems, web architecture, and mobile development, ensuring high-quality software solutions.</p>
+            </div>
+
+            <div class="skills-bottom">
+                <div class="skill-item">
+                    <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                    <h2>Java Programming</h2>
+                    <p>Expertise in Core Java, Multi-threading, and Object-Oriented Programming principles for building robust backend systems.</p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="icon"><i class="fas fa-globe"></i></div>
+                    <h2>Web Development</h2>
+                    <p>Proficient in HTML5, CSS3, JavaScript, and modern frameworks to create responsive and interactive web interfaces.</p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h2>App Development</h2>
+                    <p>Experience in developing lightweight and feature-rich mobile applications optimized for performance and user experience.</p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="icon"><i class="fas fa-database"></i></div>
+                    <h2>Database & Tools</h2>
+                    <p>Skilled in SQL management, Git version control, and maintaining software lifecycles for seamless deployment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="projects container">
+            <div class="projects-header">
+                <h1 class="section-title">PROJ<span>ECTS</span></h1>
+            </div>
+            <div class="all-projects">
+                <!-- Project 1 -->
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>BANK MANAGEMENT</h1>
+                        <h2>(TechCoder A.V)</h2>
+                        <p>The main objective of the project is to develop online Banking system for banks. In present system all banking work is done manually. We automate all the banking process.</p>
+                    </div>
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="img">
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>BILLING SYSTEM</h1>
+                        <h2>(TechCoder A.V)</h2>
+                        <p>Electricity Billing System is a desktop based application developed in Java programming language. The project aims at serving the department of electricity by computerizing the billing system.</p>
+                    </div>
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1473186578172-c141e6798cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="img">
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-item">
+                    <div class="project-info">
+                        <h1>CHAT APPLICATION</h1>
+                        <h2>(TechCoder A.V)</h2>
+                        <p>Chatting apps are software tools that allow users to send and receive messages online. This application is available for everyone and it is very popular.</p>
+                    </div>
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact container">
+            <div>
+                <h1 class="section-title">Contact <span>Me</span></h1>
+            </div>
+            <div class="contact-wrapper">
+                <!-- Left Column: Form -->
+                <div class="contact-form">
+                    <h1>Get in Touch</h1>
+                    <p>Have a project in mind or want to discuss a new opportunity? Send me a message!</p>
+                    <form id="contactForm">
+                        <div class="input-box">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="input-box">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="input-box">
+                            <textarea rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="cta">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Right Column: Details -->
+                <div class="contact-info-list">
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h1>Email</h1>
+                            <h2>TechCodera.v@gmail.com</h2>
+                            <h2>techcoder.global.org.in</h2>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h1>Phone</h1>
+                            <h2>+91 9479554488</h2>
+                            <h2>+91 9479554466</h2>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h1>Address</h1>
+                            <h2>Uttar Pradesh, Haryana (India)</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="footer">
+        <div class="footer container">
+            <div class="brand">
+                <h1><span>Tec</span>hCo<span>der</span> A.V</h1>
+            </div>
+            <h2>Java Developer</h2>
+            <div class="social-icon">
+                <div class="social-item">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <div class="social-item">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="social-item">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                <div class="social-item">
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <p>Copyright © 2025 TechCoder A.V</p>
+        </div>
+    </section>
+
+    <!-- Logic Script -->
+    <script>
+        const hamb = document.querySelector('.header .nav-bar .nav-list .hamb');
+        const mobile_menu = document.querySelector('.header .nav-bar .nav-list ul');
+        const header = document.querySelector('.header.container');
+        const menu_items = document.querySelectorAll('.header .nav-bar .nav-list ul li a');
+
+        // Toggle Hamburger
+        hamb.addEventListener('click', () => {
+            hamb.classList.toggle('active');
+            mobile_menu.classList.toggle('active');
+        });
+
+        // Background change on scroll
+        document.addEventListener('scroll', () => {
+            var scroll_position = window.scrollY;
+            if (scroll_position > 250) {
+                header.style.backgroundColor = '#29323c';
+            } else {
+                header.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Close menu on item click
+        menu_items.forEach((item) => {
+            item.addEventListener('click', () => {
+                hamb.classList.toggle('active');
+                mobile_menu.classList.toggle('active');
+            });
+        });
+
+        // Simple Form Alert
+        const contactForm = document.getElementById('contactForm');
+        if(contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = contactForm.querySelector('button');
+                const originalText = btn.innerText;
+                
+                btn.innerText = 'Sending...';
+                
+                setTimeout(() => {
+                    alert('Message Sent Successfully!');
+                    contactForm.reset();
+                    btn.innerText = originalText;
+                }, 1000);
+            });
+        }
+    </script>
+</body>
+</html>
